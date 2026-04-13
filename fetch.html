@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Records - Single File</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 60%;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid black;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Student Records</h2>
+
+<button onclick="getStudents()">Load Students</button>
+
+<table id="table">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Marks</th>
+  </tr>
+</table>
+
+<script>
+  // Simulated Database
+  const database = [
+    { id: 1, name: "Yazhini", marks: 95 },
+    { id: 2, name: "Arun", marks: 88 },
+    { id: 3, name: "Kavi", marks: 76 }
+  ];
+
+  function getStudents() {
+    console.log("Fetching data...");
+
+    // Simulate API delay
+    setTimeout(() => {
+      console.log("Records:", database);
+
+      const table = document.getElementById("table");
+
+      // Clear old rows (except header)
+      table.innerHTML = `
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Marks</th>
+        </tr>
+      `;
+
+      database.forEach(student => {
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = student.id;
+        row.insertCell(1).innerText = student.name;
+        row.insertCell(2).innerText = student.marks;
+      });
+
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
